@@ -1,3 +1,5 @@
-## 0.0.1
+## 0.0.2
+- Updated README with detailed usage examples for individual features.
 
-* TODO: Describe initial release.
+## 0.0.1
+- Initial release with image quality validation and enhancement services.
