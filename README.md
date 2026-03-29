@@ -27,6 +27,8 @@ dependencies:
 
 ## Usage
 
+### 🚀 Quick Start: Quality Validation
+
 ```dart
 import 'package:photo_validation_and_enhancement/photo_validation_and_enhancement.dart';
 
@@ -34,13 +36,45 @@ final validator = ImageQualityGateService();
 final result = await validator.validate(imageFile);
 
 if (result.isAccepted) {
-  // Proceed with enhancement
-  final enhancer = ImageEnhancementService();
-  final enhancedFile = await enhancer.enhanceImage(imageFile);
+  print('Image is high quality!');
 } else {
   print('Rejection Reason: ${result.rejectionReason}');
 }
 ```
+
+---
+
+### ✨ Individual Enhancement Features
+
+#### 1. Background Removal (White Background)
+Removes the background and replaces it with pure white using AI segmentation and professional alpha blending.
+```dart
+final bgService = BackgroundRemovalService();
+final File whiteBgImage = await bgService.removeBackground(imageFile);
+```
+
+#### 2. Adaptive Brightness & Contrast
+Automatically analyzes image statistics and applies optimal brightness and contrast adjustments.
+```dart
+final enhancementService = ImageEnhancementService();
+final File enhancedImage = await enhancementService.enhanceImage(imageFile);
+```
+
+#### 3. Color-Preserving Enhancement
+Applies sharpening and noise reduction while strictly preserving the original colors and skin tones.
+```dart
+final colorPreservingService = ColorPreservingEnhancementService();
+final File polishedImage = await colorPreservingService.enhanceImage(imageFile);
+```
+
+#### 4. Face Recentering & Cropping
+Uses ML Kit to detect the face and intelligently re-center, zoom, and crop the image for a professional portrait look.
+```dart
+final recenterService = FaceRecenterService();
+final File centeredImage = await recenterService.recenterFace(imageFile);
+```
+
+---
 
 ## Dependencies
 
