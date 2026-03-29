@@ -126,7 +126,7 @@ class ImageQualityGateService {
     final bool isCentered = rect.left > 0.1 && rect.right < 0.9;
     final bool isGoodSize = rect.width > 0.25;
 
-    final double baseScore = 1.0;
+    const double baseScore = 1.0;
     final double finalScore = baseScore * (eyesOpen ? 1.0 : 0.5);
 
     return FaceAnalysis(
