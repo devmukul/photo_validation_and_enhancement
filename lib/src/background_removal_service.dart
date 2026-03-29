@@ -64,8 +64,8 @@ class BackgroundRemovalService {
       final resultImage = _applyWhiteBackground(originalImage, enhancedMask);
 
       return _saveResultImage(resultImage);
-    } catch (e, stackTrace) {
-      print('Background removal error: $e');
+    } catch (e) {
+      debugPrint('Background removal error: $e');
       rethrow;
     } finally {
       await segmenter.close();
@@ -292,11 +292,11 @@ class BackgroundRemovalService {
       }
     }
 
-    print('Background removal stats:');
-    print('Foreground pixels: $foregroundPixels');
-    print('Background pixels: $backgroundPixels');
-    print('Blended pixels: $blendedPixels');
-    print('Total pixels: ${original.width * original.height}');
+    debugPrint('Background removal stats:');
+    debugPrint('Foreground pixels: $foregroundPixels');
+    debugPrint('Background pixels: $backgroundPixels');
+    debugPrint('Blended pixels: $blendedPixels');
+    debugPrint('Total pixels: ${original.width * original.height}');
 
     return result;
   }
@@ -364,7 +364,7 @@ class BackgroundRemovalService {
 //
 //       return _saveResultImage(finalImage);
 //     } catch (e, stackTrace) {
-//       print('Background removal error: $e');
+//       debugPrint('Background removal error: $e');
 //       rethrow;
 //     } finally {
 //       await segmenter.close();

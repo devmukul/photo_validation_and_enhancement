@@ -1,7 +1,8 @@
 name: photo_validation_and_enhancement
 description: A Flutter package for image quality validation (blur, face detection, coverage) and enhancement (background removal, brightness, contrast).
 version: 0.0.1
-homepage: https://github.com/mukul/photo_validation_and_enhancement # Placeholder, update if user provides
+homepage: https://github.com/devmukul/photo_validation_and_enhancement
+repository: https://github.com/devmukul/photo_validation_and_enhancement
 
 environment:
   sdk: ^3.0.0

@@ -51,7 +51,7 @@ class FaceAnalysisResult {
 
   static Face _createDummyFace() {
     return Face(
-      boundingBox: Rect.fromLTWH(0.3, 0.3, 0.4, 0.4),
+      boundingBox: const Rect.fromLTWH(0.3, 0.3, 0.4, 0.4),
       trackingId: null,
       headEulerAngleY: 0,
       headEulerAngleX: 0,

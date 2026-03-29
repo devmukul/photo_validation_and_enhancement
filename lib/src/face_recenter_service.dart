@@ -1,9 +1,7 @@
 import 'dart:io';
 import 'dart:math';
-import 'dart:math' as img;
 
 import 'package:google_mlkit_face_detection/google_mlkit_face_detection.dart';
-import 'package:google_mlkit_selfie_segmentation/google_mlkit_selfie_segmentation.dart';
 import 'package:image/image.dart' as img;
 import 'package:path_provider/path_provider.dart';
 

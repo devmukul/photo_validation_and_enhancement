@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'dart:math';
+import 'package:flutter/foundation.dart';
 
 import 'package:image/image.dart' as img;
 import 'package:path_provider/path_provider.dart';
@@ -17,9 +17,9 @@ class ColorPreservingEnhancementService {
     // Analyze image to determine if it's from camera
     final stats = await _analysisService.analyzeImage(imageFile);
 
-    print('📊 Color-Preserving Enhancement:');
-    print('  Camera Image: ${stats.isCameraImage}');
-    print('  Average Luminance: ${stats.averageLuminance}');
+    debugPrint('📊 Color-Preserving Enhancement:');
+    debugPrint('  Camera Image: ${stats.isCameraImage}');
+    debugPrint('  Average Luminance: ${stats.averageLuminance}');
 
     final image = img.decodeImage(await imageFile.readAsBytes());
     if (image == null) return imageFile;
@@ -29,14 +29,14 @@ class ColorPreservingEnhancementService {
     // OPTIMIZED: Combined face analysis + brightness in single pass
     final adjustmentApplied = _analyzeAndBrightenFace(enhanced);
     if (adjustmentApplied) {
-      print('  Face brightness adjusted in combined pass');
+      debugPrint('  Face brightness adjusted in combined pass');
     } else {
-      print('  Face brightness is good - no adjustment needed');
+      debugPrint('  Face brightness is good - no adjustment needed');
     }
 
     // Step 2: Gentle noise reduction for dark camera images
     if (stats.isCameraImage && stats.averageLuminance < 80) {
-      print('  Applying gentle noise reduction (dark camera image)');
+      debugPrint('  Applying gentle noise reduction (dark camera image)');
       _applyGentleNoiseReduction(enhanced);
     }
 
@@ -85,7 +85,7 @@ class ColorPreservingEnhancementService {
     if (count == 0) return false;
 
     final faceLuminance = totalLuminance / count;
-    print('  Face Luminance: ${faceLuminance.toStringAsFixed(1)}');
+    debugPrint('  Face Luminance: ${faceLuminance.toStringAsFixed(1)}');
 
     // Only brighten if face is too dark
     if (faceLuminance >= 100) return false;
@@ -100,7 +100,7 @@ class ColorPreservingEnhancementService {
       boost = 0.08; // Slightly dark - 8% boost
     }
 
-    print(
+    debugPrint(
       '  Face is dark - applying ${(boost * 100).toStringAsFixed(0)}% brightness boost',
     );
 
