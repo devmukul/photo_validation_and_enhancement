@@ -9,10 +9,10 @@ import 'models/face_analysis.dart';
 /// Service for detecting motion or focus blur within face regions.
 class BlurDetectionService {
   /// Threshold for overall face blur (Laplacian variance).
-  static const double FACE_BLUR_THRESHOLD = 0.08;
+  static const double faceBlurThreshold = 0.08;
   
   /// Threshold for critical regions (eyes/mouth).
-  static const double CRITICAL_BLUR_THRESHOLD = 0.05;
+  static const double criticalBlurThreshold = 0.05;
 
   /// Analyzes the [imageFile] to determine if the detected [faceAnalysis] is blurry.
   ///
@@ -37,7 +37,7 @@ class BlurDetectionService {
         faceAnalysis.face,
       );
 
-      if (criticalBlurScore < CRITICAL_BLUR_THRESHOLD) {
+      if (criticalBlurScore < criticalBlurThreshold) {
         return true; 
       }
 
@@ -46,7 +46,7 @@ class BlurDetectionService {
         faceAnalysis.face,
       );
 
-      return blurScore < FACE_BLUR_THRESHOLD;
+      return blurScore < faceBlurThreshold;
     } catch (e) {
       return false; 
     }
@@ -67,7 +67,7 @@ class BlurDetectionService {
     final endY   = rect.bottom.toInt().clamp(0, grayImage.height - 1);
 
     if (startX >= endX || startY >= endY) {
-      return FACE_BLUR_THRESHOLD + 1;
+      return faceBlurThreshold + 1;
     }
 
     double totalBlur = 0;
@@ -82,7 +82,7 @@ class BlurDetectionService {
       }
     }
 
-    return sampleCount > 10 ? totalBlur / sampleCount : FACE_BLUR_THRESHOLD + 1;
+    return sampleCount > 10 ? totalBlur / sampleCount : faceBlurThreshold + 1;
   }
 
   Future<double> _calculateCriticalRegionBlurScore(
@@ -115,7 +115,7 @@ class BlurDetectionService {
 
     return sampleCount > 5
         ? totalBlur / sampleCount
-        : CRITICAL_BLUR_THRESHOLD + 1;
+        : criticalBlurThreshold + 1;
   }
 
   List<Rect> _getCriticalFaceRegions(

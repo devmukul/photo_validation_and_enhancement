@@ -12,10 +12,10 @@ import 'package:path_provider/path_provider.dart';
 /// algorithm to replace backgrounds with pure white.
 class BackgroundRemovalService {
   /// Confidence threshold for segmentation mask.
-  static const double SEGMENTATION_CONFIDENCE = 0.7;
+  static const double segmentationConfidence = 0.7;
 
   /// Strength of edge smoothing during alpha blending.
-  static const double EDGE_SMOOTHING = 0.4;
+  static const double edgeSmoothing = 0.4;
 
   // Pre-computed Gaussian weights for bilateral filter (5x5 kernel, sigma=2.0)
   // This avoids calling exp() for every pixel which is expensive
@@ -47,6 +47,8 @@ class BackgroundRemovalService {
       final x = i / 100.0;
       return exp(-(x * x) / (2 * sigma * sigma)) / (sqrt(2 * pi) * sigma);
     });
+  }
+
   /// Removes the background from [imageFile] and replaces it with white.
   ///
   /// This process involves:
