@@ -4,15 +4,30 @@ import 'package:google_mlkit_face_detection/google_mlkit_face_detection.dart';
 
 import 'face_analysis.dart';
 
+/// Result of a comprehensive face analysis, detailing findings across multiple faces if present.
 class FaceAnalysisResult {
+  /// Number of faces detected in the image.
   final int faceCount;
+
+  /// List of detailed analysis for each detected face.
   final List<FaceAnalysis> faceAnalyses;
+
+  /// The face deemed most suitable for further processing.
   final FaceAnalysis bestFace;
+
+  /// Whether multiple faces were detected.
   final bool hasMultipleFaces;
+
+  /// Whether the best face is in an ideal frontal pose.
   final bool isIdealPose;
+
+  /// Human-readable rejection reason if quality checks failed.
   final String? rejectionReason;
+
+  /// Additional metadata about detected faces.
   final Map<String, dynamic>? multipleFacesInfo;
 
+  /// Creates a [FaceAnalysisResult] with the provided analysis data.
   FaceAnalysisResult({
     required this.faceCount,
     required this.faceAnalyses,
@@ -23,6 +38,7 @@ class FaceAnalysisResult {
     this.multipleFacesInfo,
   });
 
+  /// Creates a [FaceAnalysisResult] representing a state where no face was found.
   factory FaceAnalysisResult.noFace() {
     final dummyFace = FaceAnalysis(
       face: _createDummyFace(),

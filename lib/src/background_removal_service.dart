@@ -6,8 +6,15 @@ import 'package:google_mlkit_selfie_segmentation/google_mlkit_selfie_segmentatio
 import 'package:image/image.dart' as img;
 import 'package:path_provider/path_provider.dart';
 
+/// Service for professionally removing backgrounds from portrait photos.
+///
+/// Uses ML Kit Selfie Segmentation and a custom bilateral edge-smoothing
+/// algorithm to replace backgrounds with pure white.
 class BackgroundRemovalService {
+  /// Confidence threshold for segmentation mask.
   static const double SEGMENTATION_CONFIDENCE = 0.7;
+
+  /// Strength of edge smoothing during alpha blending.
   static const double EDGE_SMOOTHING = 0.4;
 
   // Pre-computed Gaussian weights for bilateral filter (5x5 kernel, sigma=2.0)
@@ -40,8 +47,12 @@ class BackgroundRemovalService {
       final x = i / 100.0;
       return exp(-(x * x) / (2 * sigma * sigma)) / (sqrt(2 * pi) * sigma);
     });
-  }
-
+  /// Removes the background from [imageFile] and replaces it with white.
+  ///
+  /// This process involves:
+  /// 1. Generating a segmentation mask via ML Kit.
+  /// 2. Smoothing the mask edges using a spatial-range bilateral filter.
+  /// 3. Compositing the foreground onto a pure white canvas.
   Future<File> removeBackground(File imageFile) async {
     final segmenter = SelfieSegmenter(mode: SegmenterMode.stream);
     try {

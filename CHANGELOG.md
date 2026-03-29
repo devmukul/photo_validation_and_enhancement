@@ -1,3 +1,7 @@
+## 0.0.3
+- Added comprehensive Dartdoc comments to all public APIs for better pub.dev score.
+- Added an `example/` project demonstrating core features (quality validation and background removal).
+
 ## 0.0.2
 - Updated README with detailed usage examples for individual features.
 

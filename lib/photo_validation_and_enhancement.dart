@@ -1,3 +1,7 @@
+/// A Flutter package for comprehensive photo quality validation and enhancement.
+///
+/// Features include blur detection, face pose analysis, background removal,
+/// and image enhancement (brightness, contrast, and scaling).
 library photo_validation_and_enhancement;
 
 export 'src/background_removal_service.dart';
