@@ -1,3 +1,8 @@
+## 0.0.4
+
+*   Optimized static analysis (removed unused legacy members).
+*   Corrected analysis options for stricter linting.
+
 ## 0.0.3
 - Added comprehensive Dartdoc comments to all public APIs for better pub.dev score.
 - Added an `example/` project demonstrating core features (quality validation and background removal).
